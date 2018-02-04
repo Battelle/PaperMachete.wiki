@@ -30,15 +30,11 @@ $ sudo apt-get update
 $ sudo apt-get install python3.6
 ```
 
-Once we have Python 3.6 installed, we'll grab the GRAKN Python driver from Grakn Lab's GitHub repo.
+Once we have Python 3.6 installed, we'll grab the GRAKN Python driver using pip.
+For more detials check: https://github.com/graknlabs/grakn-python
+
 ```
-$ cd ~/pm
-$ wget https://github.com/graknlabs/grakn-python/archive/v0.6.zip
-$ unzip v0.6.zip
-$ cd grakn-python-0.6
-$ sudo python3.6 setup.py install
-$ cd ..
-$ sudo rm -r grakn-python-0.6
+$ python3.6 -m pip install grakn
 ```
 
 As a sanity check, make sure you can import grakn in python3.6.
@@ -52,11 +48,12 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> exit()
 ```
 
-Let's grab GRAKN version 0.16.0 from their GitHub releases.
+Let's grab GRAKN version 1.0.0 from their GitHub releases.
+For more details check: https://dev.grakn.ai/docs/get-started/setup-guide
 ```
 $ cd ~/pm
-$ wget https://github.com/graknlabs/grakn/releases/download/v0.16.0/grakn-dist-0.16.0.zip
-$ unzip grakn-dist-0.16.0.zip
+$ https://github.com/graknlabs/grakn/releases/download/v1.0.0/grakn-dist-1.0.0.zip
+$ unzip grakn-dist-1.0.0.zip
 $ rm grakn-dist-0.16.0.zip
 ```
 
@@ -75,7 +72,7 @@ GRAKN=
 to this:
 ```
 [PATHS]
-GRAKN=/home/<username>/pm/grakn-dist-0.16.0
+GRAKN=/home/<username>/pm/grakn-dist-1.0.0
 ```
 
 Obviously, you'll replace `<username>` with your own username in this case.
@@ -108,41 +105,50 @@ If you get an error importing `binaryninja` double check your path in `~/.profil
 
 We're so close! We just need to start GRAKN and we're ready to rock!
 ```
-$ cd ~/pm/grakn-dist-0.16.0/
-$ bin/grakn.sh start
-Starting redis
-Starting cassandra 
-..
-Starting engine.EngineId.of(megafun-e72a586a-2d4b-4701-a1d6-1028f0926d59) is initializing the system ontology
-.......
-==================================================
+=============================================================================
+      ________  _____     _______  __    __  __    __      _______  ___
+     |   __   ||   _  \  |   _   ||  |  /  /|  \  |  |    |   _   ||   |
+     |  |  |__||  | |  | |  | |  ||  | /  / |   \ |  |    |  | |  ||   |
+     |  | ____ |  |_| /  |  |_|  ||  |/  /  |    \|  |    |  |_|  ||   |
+     |  ||_   ||   _  \  |   _   ||   _  \  |   _    |    |   _   ||   |
+     |  |__|  ||  | \  \ |  | |  ||  | \  \ |  | \   | __ |  | |  ||   |
+     |________||__|  \__\|__| |__||__|  \__\|__|  \__||__||__| |__||___|
 
-     ___  ___  ___  _  __ _  _     ___  ___     
-    / __|| _ \/   \| |/ /| \| |   /   \|_ _|    
-   | (_ ||   /| - || ' < | .` | _ | - | | |     
-    \___||_|_\|_|_||_|\_\|_|\_|(_)|_|_||___|   
+                          Grakn: The Database For AI
+=============================================================================
 
- Web Dashboard available at [http://0.0.0.0:4567]
-
-==================================================
-
+Starting Storage......SUCCESS
+Starting Queue.....SUCCESS
+Starting Grakn......SUCCESS
 $ _
 ```
 
 Awesome, you're done! Remember, if you want to stop GRAKN use:
 ```
-$ cd ~/pm/grakn-dist-0.16.0/
-$ bin/grakn.sh stop
-Stopping redis
-Stopping engine
-Stopping cassandra
+$ cd ~/pm/grakn-dist-1.0.0/
+$ grakn server stop
+=============================================================================
+      ________  _____     _______  __    __  __    __      _______  ___
+     |   __   ||   _  \  |   _   ||  |  /  /|  \  |  |    |   _   ||   |
+     |  |  |__||  | |  | |  | |  ||  | /  / |   \ |  |    |  | |  ||   |
+     |  | ____ |  |_| /  |  |_|  ||  |/  /  |    \|  |    |  |_|  ||   |
+     |  ||_   ||   _  \  |   _   ||   _  \  |   _    |    |   _   ||   |
+     |  |__|  ||  | \  \ |  | |  ||  | \  \ |  | \   | __ |  | |  ||   |
+     |________||__|  \__\|__| |__||__|  \__\|__|  \__||__||__| |__||___|
+
+                          Grakn: The Database For AI
+=============================================================================
+
+Stopping Grakn.....................................SUCCESS
+Stopping Queue....SUCCESS
+Stopping Storage......SUCCESS
 $ _
 ```
 
 If you want to completely clean all data from GRAKN and restart it, do this:
 ```
-$ cd ~/pm/grakn-dist-0.16.0/
-$ bin/grakn.sh clean
+$ cd ~/pm/grakn-dist-1.0.0/
+$ grakn server clean
 Stopping engine
 Stopping cassandra
 Are you sure you want to delete all stored data and logs? [y/N] y
